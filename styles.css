@@ -1,0 +1,2162 @@
+/* Lime Green Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b5f818;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Electric Lime Glow Effect */
+.lime-glow:hover {
+  box-shadow: 0 0 15px rgba(181, 248, 24, 0.35);
+  border-color: rgba(181, 248, 24, 0.5);
+}
+
+/* Secondary Color Warm Amber Glow Effect */
+.amber-glow:hover {
+  box-shadow: 0 0 15px rgba(231, 179, 78, 0.35);
+  border-color: rgba(231, 179, 78, 0.5);
+}
+
+.bg-secondary {
+  background-color: rgba(231, 179, 78, 1);
+}
+
+.text-secondary {
+  color: rgba(231, 179, 78, 1);
+}
+
+.border-secondary {
+  border-color: rgba(231, 179, 78, 0.5);
+}
+
+/* PREMIUM ANIMATIONS & TRANSITIONS */
+.hero-content {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-active .hero-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-bg {
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-bg.loaded {
+  opacity: 1;
+}
+
+.glass-btn {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* PROMO BANNER ICON STYLING */
+.promo-title-icon {
+  height: 1.25em;
+  width: auto;
+  display: inline-block;
+  vertical-align: middle;
+  transform: rotate(-30deg);
+  object-fit: contain;
+}
+
+/* Hero Overview Mobile Responsive Behavior */
+@media (max-width: 767px) and (orientation: landscape) {
+  #heroOverview {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  #heroOverview {
+    display: -webkit-box !important;
+  }
+}
+
+/* Card Skeleton Animation */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
+
+.animate-pulse-bg {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* BOOKMARK / TRASH ICON STYLING */
+.card-bookmark-ribbon {
+  top: 0.5rem;
+  left: 0.5rem;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0.25rem;
+  line-height: 1;
+  font-size: 1rem;
+  color: rgb(161 161 170);
+  outline: none;
+  transition: color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .card-bookmark-ribbon:hover {
+    color: rgba(231, 179, 78, 1) !important;
+  }
+}
+
+.card-bookmark-ribbon:active {
+  color: rgba(231, 179, 78, 1) !important;
+  transform: scale(0.88);
+}
+
+/* WATCHLIST REMOVAL FADE ANIMATION */
+.card-watchlist-removing {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+/* STREAMING PLATFORMS HOVER GLOW */
+.platform-card-glow:hover {
+  box-shadow: 0 0 20px rgba(181, 248, 24, 0.15);
+}
+
+/* MINIMALIST LOAD MORE BUTTON DESIGN */
+.load-more-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease;
+}
+
+.load-more-btn:active {
+  transform: scale(0.95);
+}
+
+.load-more-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #52525b; /* Thin grey outline */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a1a1aa; /* Secondary grey chevron */
+  margin-bottom: 6px;
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.load-more-text {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #a1a1aa;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+/* Hover & Active States (Transitions to Primary Brand Color: #b5f818) */
+.load-more-btn:hover .load-more-circle,
+.load-more-btn:focus-visible .load-more-circle {
+  border-color: #b5f818;
+  color: #b5f818;
+  transform: translateY(2px);
+}
+
+.load-more-btn:hover .load-more-text,
+.load-more-btn:focus-visible .load-more-text {
+  color: #b5f818;
+}
+
+/* Loading State Animation */
+.load-more-btn.is-loading .load-more-circle {
+  border-color: #b5f818;
+  color: #b5f818;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* MINIMALIST < PLATFORM BACK BUTTON DESIGN */
+.platform-back-btn {
+  display: inline-flex;
+  flex-direction: column; /* text goes below circle */
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px 12px;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease;
+  gap: 5px; /* space between circle and text */
+}
+
+.platform-back-btn:active {
+  transform: scale(0.95);
+}
+
+.platform-back-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #52525b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a1a1aa;
+  transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.platform-back-text {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #a1a1aa;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+.platform-back-btn:hover .platform-back-circle,
+.platform-back-btn:focus-visible .platform-back-circle {
+  border-color: #b5f818;
+  color: #b5f818;
+  transform: translateY(-2px); /* moves upward instead of left */
+}
+
+.platform-back-btn:hover .platform-back-text,
+.platform-back-btn:focus-visible .platform-back-text {
+  color: #b5f818;
+}
+
+/* Detail page: reserve a dedicated left gutter for the shared Back control. */
+.detail-page-layout {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: start;
+}
+.detail-content-column { min-width: 0; }
+
+/* Back controls on detail and player pages use the same compact alignment. */
+.detail-back-row,
+.player-back-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 44px;
+  margin-bottom: -4px;
+}
+.detail-back-row .section-back-btn,
+.player-back-row .section-back-btn { margin-left: -4px; }
+#searchStickyHeading.section-heading-with-back { align-items: flex-start; }
+#searchStickyHeading .section-heading-copy { padding-top: 2px; }
+@media (max-width: 767px) {
+  .detail-page-layout {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+  }
+  .detail-back-row { min-height: 40px; margin-bottom: -6px; }
+  .detail-back-row .section-back-btn { margin-left: -6px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .detail-page-layout { grid-template-columns: 70px minmax(0, 1fr); column-gap: 12px; }
+}
+
+/* Consistent stacked Back control for browsing section headings. */
+.section-heading-with-back {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 76px;
+}
+.section-heading-copy { min-width: 0; padding-top: 2px; }
+.section-back-btn {
+  flex: 0 0 auto;
+  min-width: 76px;
+  padding: 0 4px 2px;
+  gap: 6px;
+}
+.section-back-btn .platform-back-circle {
+  width: 38px;
+  height: 38px;
+  border-color: #52525b;
+  background: rgba(24,24,27,.32);
+}
+.section-back-btn .platform-back-text {
+  font-size: 10px;
+  letter-spacing: .07em;
+}
+.section-back-btn:hover .platform-back-circle,
+.section-back-btn:focus-visible .platform-back-circle {
+  border-color: #b5f818;
+  color: #b5f818;
+}
+.platform-catalog-sticky-heading .section-back-btn { min-width: 76px; }
+@media (max-width: 640px) {
+  .section-heading-with-back { gap: 10px; min-height: 70px; }
+  .section-back-btn { min-width: 64px; padding-left: 0; padding-right: 0; }
+  .section-back-btn .platform-back-circle { width: 34px; height: 34px; }
+  .section-back-btn .platform-back-text { font-size: 9px; }
+  .section-heading-copy h1 { font-size: 1.45rem; line-height: 1.15; }
+}
+
+/* GRID LAYOUT FOR EQUAL SPACING (3 ACTIONS DEFAULT) */
+.nav-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr 0px 0fr;
+  align-items: center;
+  transition: grid-template-columns 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* WHEN "TOP" BUTTON IS ACTIVE (4 ACTIONS) */
+.nav-grid-layout.has-top-btn {
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+}
+
+/* DIVIDER STYLING */
+.nav-divider {
+  width: 1px;
+  height: 28px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  transition: opacity 0.25s ease-in-out;
+}
+
+.nav-top-divider {
+  opacity: 0;
+}
+
+.nav-grid-layout.has-top-btn .nav-top-divider {
+  opacity: 1;
+}
+
+/* SMOOTH TOP WRAPPER ANIMATION */
+.nav-top-wrapper {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+  transition: opacity 0.25s ease-in-out, transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-grid-layout.has-top-btn .nav-top-wrapper {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.nav-gradient-shadow {
+  box-shadow:
+    0 12px 25px -4px rgb(0 0 0 / 0.75),
+    0 20px 50px -5px rgb(0 0 0 / 0.45);
+}
+
+/* CINEMATIC BOTTOM VIGNETTE OVERLAY */
+body::after {
+  content: "";
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: clamp(20px, 5vh, 50px);
+  pointer-events: none;
+  z-index: 30; /* Below Mobile Bottom Nav (z-40) and Drawers (z-50) */
+  background: linear-gradient(
+    to bottom,
+    transparent 10%,
+    #000 100%
+  );
+}
+/* UNIFIED SEARCH — compact lime-accented control with a discreet expandable filter panel */
+.global-search-input {
+  border: 1px solid rgba(63, 63, 70, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.025);
+}
+.global-search-input:focus {
+  border-color: rgba(181, 248, 24, 0.75);
+  box-shadow: 0 0 0 3px rgba(181, 248, 24, 0.08), 0 8px 26px rgba(0,0,0,0.22);
+}
+.search-submit-toggle {
+  background: transparent;
+  border: 0;
+  color: #f4f4f5;
+  cursor: pointer;
+}
+.search-submit-toggle:hover, .search-submit-toggle:focus-visible { color: #b5f818; }
+.catalog-sticky-heading {
+  /* Shared heading structure for normal and searching catalog states. */
+  position: sticky;
+  top: var(--main-navbar-height, 65px); /* measured navbar height keeps sticky headings aligned across devices */
+  z-index: 35;
+  margin: 0 -1rem;
+  padding: 0.75rem 1rem 0.8rem;
+  background: rgba(11, 11, 14, 0.5);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(63,63,70,0.42);
+}
+.catalog-sticky-heading h1,
+.catalog-sticky-heading h2 { line-height: 1.15; }
+.catalog-sticky-heading p { line-height: 1.35; }
+@media (min-width: 1024px) {
+  .catalog-sticky-heading {
+    top: var(--main-navbar-height, 65px); /* measured desktop navbar height */
+    margin-left: -2.5rem;
+    margin-right: -2.5rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+#searchStickyHeading { margin-top: 0; }
+
+.search-filter-panel { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+.search-filter-panel > .flex-wrap { width: 100%; }
+.search-select { flex: 1 1 130px; max-width: 190px; min-width: 105px; }
+.search-filter-reset { margin-left: auto; }
+.search-filter-toggle {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #f4f4f5;
+  box-shadow: none;
+}
+.search-filter-toggle:hover {
+  color: #b5f818;
+  background: transparent;
+}
+.search-filter-toggle[aria-expanded="true"] {
+  color: #b5f818;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.search-filter-panel {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  width: min(520px, calc(100vw - 32px));
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(181,248,24,0.24);
+  background: linear-gradient(145deg, rgba(24,24,27,0.98), rgba(11,11,14,0.98));
+  box-shadow: 0 22px 65px rgba(0,0,0,0.58), 0 0 30px rgba(181,248,24,0.045);
+  backdrop-filter: blur(22px);
+  animation: search-panel-in 180ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+.search-filter-panel::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 26px;
+  width: 9px;
+  height: 9px;
+  background: #18181b;
+  border-left: 1px solid rgba(181,248,24,0.24);
+  border-top: 1px solid rgba(181,248,24,0.24);
+  transform: rotate(45deg);
+}
+.search-filter-reset {
+  flex: 0 0 36px;
+  border: 1px solid #3f3f46;
+  background: rgba(9,9,11,0.8);
+}
+.search-filter-reset:hover {
+  color: #b5f818;
+  border-color: rgba(181,248,24,0.55);
+  background: rgba(181,248,24,0.07);
+}
+.search-select {
+  min-width: 112px;
+  max-width: 100%;
+  padding: 9px 30px 9px 11px;
+  color: #e4e4e7;
+  background: rgba(9,9,11,0.8);
+  border: 1px solid #3f3f46;
+  border-radius: 10px;
+  font-size: 11px;
+  outline: none;
+}
+.search-select:focus { border-color: rgba(181,248,24,0.7); }
+.search-genre-control { position: relative; flex: 1 1 120px; min-width: 100px; max-width: 190px; }
+.search-genre-source { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+.search-genre-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; cursor: pointer; }
+.search-genre-trigger i { font-size: 10px; color: #a1a1aa; }
+.search-genre-menu { position: fixed; z-index: 1100; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; max-height: min(320px, calc(100dvh - 24px)); padding: 5px; border: 1px solid #3f3f46; border-radius: 10px; background: #27272a; box-shadow: 0 14px 35px rgba(0,0,0,.55); }
+.search-genre-option { display: block; width: 100%; padding: 7px 10px; border: 0; border-radius: 6px; background: transparent; color: #e4e4e7; font-size: 11px; text-align: left; cursor: pointer; }
+.search-genre-option:hover, .search-genre-option:focus-visible { background: #3f3f46; outline: none; }
+.search-genre-option[aria-selected="true"] { background: #b5f818; color: #09090b; font-weight: 700; }
+@keyframes search-panel-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 767px) {
+  #mainNavbar > div { display: flex; flex-wrap: nowrap; gap: 7px; padding-top: 10px; padding-bottom: 10px; min-width: 0; }
+  /* Logo owns only its intrinsic width; search must consume the exact remaining space. */
+  #mainNavbar .popcorn-brand-link { flex: 0 0 auto !important; width: auto; min-width: 0; max-width: max-content; }
+  #mainNavbar .popcorn-brand-link img { display: block; width: auto; max-width: 98px; height: auto; flex: 0 0 auto; }
+  #globalSearchShell, .global-search-shell { flex: 1 1 0% !important; width: 0 !important; min-width: 0 !important; max-width: none !important; }
+  .global-search-control { display: flex; flex: 1 1 auto; width: 100%; min-width: 0; }
+  .global-search-input { display: block; flex: 1 1 0%; width: 0; min-width: 0 !important; box-sizing: border-box; font-size: 11px; padding-top: 10px; padding-bottom: 10px; }
+  .search-filter-panel { width: min(420px, calc(100vw - 24px)); }
+  .search-filter-panel::before { left: 26px; }
+  .search-filter-panel > .flex-wrap { align-items: stretch; }
+  .search-select { flex: 1 1 120px; min-width: 100px; }
+  .search-genre-control { flex: 1 1 120px; min-width: 100px; max-width: none; }
+}
+@media (max-width: 390px) {
+  #mainNavbar .popcorn-brand-link img { max-width: 80px; }
+  #mainNavbar > div { gap: 6px; padding-left: 12px; padding-right: 12px; }
+  #globalSearchShell, .global-search-shell { flex: 1 1 0% !important; width: 0 !important; min-width: 0 !important; }
+  .global-search-input { padding-left: 31px; padding-right: 36px; }
+  .search-filter-toggle, .search-submit-toggle { width: 28px; height: 28px; padding: 0; }
+  .search-filter-toggle { left: 3px !important; }
+  .search-submit-toggle { right: 3px !important; }
+}
+
+/* Stable header layout: prevent nav controls from shifting when search state changes. */
+@media (min-width: 1024px) {
+  .global-search-shell { flex: 0 0 clamp(270px, 26vw, 360px) !important; width: clamp(270px, 26vw, 360px) !important; }
+  #mainNavbar .nav-btn { flex: 0 0 auto; white-space: nowrap; min-height: 28px; }
+  #mainNavbar > div { min-height: 64px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Compact tablet / narrow desktop header: show main tabs as icons before they crowd the search field. */
+  .global-search-shell { flex: 1 1 auto; min-width: 0; max-width: 420px; }
+  #desktopNavLinks { display: flex !important; flex: 0 0 auto; gap: 8px; margin-left: auto; }
+  #desktopNavLinks .nav-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 30px; min-width: 30px; height: 34px; padding: 0; flex: 0 0 30px; }
+  #desktopNavLinks .nav-label { display: none; }
+  #desktopNavLinks .nav-btn > i { margin-right: 0 !important; font-size: 14px; }
+  #desktopNavLinks #nav-watchlist { gap: 0; }
+  #desktopNavLinks #watchlistBadgeCount { position: absolute; transform: translate(9px, -9px); }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  /* When the available width is tight, keep the main navigation usable as icon-only tabs. */
+  #desktopNavLinks { gap: 10px; }
+  #desktopNavLinks .nav-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 30px; min-width: 30px; height: 34px; padding: 0; }
+  #desktopNavLinks .nav-label { display: none; }
+  #desktopNavLinks .nav-btn > i { margin-right: 0 !important; font-size: 14px; }
+  #desktopNavLinks #nav-watchlist { gap: 0; }
+  #desktopNavLinks #watchlistBadgeCount { position: absolute; transform: translate(9px, -9px); }
+}
+@media (min-width: 1280px) {
+  #desktopNavLinks .nav-label { display: inline; }
+}
+
+/* Streaming platform catalog uses the shared stacked Back control. */
+.platform-catalog-sticky-heading { display: block; }
+
+/* The global filter panel is the single filter control for platform catalogs. */
+.platform-catalog-filters { display: none !important; }
+
+
+/* Lightweight persistent mini player */
+.mini-player { position: fixed; z-index: 25; right: 1rem; bottom: 1rem; width: min(360px, calc(100vw - 2rem)); background: #09090b; border: 1px solid #27272a; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+.mini-player__top { min-height: 42px; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .45rem .6rem .45rem .8rem; cursor: grab; touch-action: none; user-select: none; }
+.mini-player.is-dragging .mini-player__top { cursor: grabbing; }
+.mini-player__actions { cursor: default; }
+.mini-player__title { color: #f4f4f5; font-size: .78rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-player__actions { display: flex; gap: .3rem; flex-shrink: 0; }
+.mini-player__actions button { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; color: #d4d4d8; border-radius: 7px; }
+.mini-player__actions button:hover { color: #fff; background: #27272a; }
+.mini-player__video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.mini-player__video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.mini-player.hidden { display: none !important; }
+/* Full player mode overlays only the reserved video frame. Keep navigation,
+   Back controls, and player-page controls above the live iframe shell. */
+.mini-player.is-full-player {
+  position: fixed !important;
+  z-index: 6;
+  border-radius: 1rem;
+  box-shadow: 0 18px 48px rgba(0,0,0,.35);
+}
+.mini-player.is-full-player .mini-player__top { display: none; }
+.mini-player.is-full-player .mini-player__video {
+  width: 100%; height: 100%; aspect-ratio: auto;
+}
+.mini-player.is-mini-player { position: fixed; }
+#moviePlayerHost, #tvPlayerHost { background: #000; }
+@media (max-width: 640px) {
+  .mini-player { right: .65rem; bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); width: min(270px, calc(100vw - 1.3rem)); border-radius: 11px; }
+  .mini-player__top { min-height: 36px; padding: .3rem .4rem .3rem .6rem; }
+  .mini-player__title { font-size: .7rem; }
+  .mini-player__actions button { width: 28px; height: 28px; }
+}
+
+
+/* Navigation feedback: shared lightweight loading state for Back and Play Now. */
+.platform-back-btn.is-loading,
+#detailPlayNowBtn.is-loading {
+  pointer-events: none;
+  opacity: .82;
+}
+.platform-back-btn.is-loading .platform-back-circle {
+  border-color: var(--brand, #b5f818);
+  animation: pophub-back-pulse .75s ease-in-out infinite alternate;
+}
+.platform-back-btn.is-loading .platform-back-circle i {
+  display: inline-block;
+  animation: pophub-spin .8s linear infinite;
+}
+.platform-back-btn.is-loading .platform-back-text {
+  color: var(--brand, #b5f818);
+}
+#detailPlayNowBtn.is-loading i {
+  animation: pophub-spin .8s linear infinite;
+}
+@keyframes pophub-spin { to { transform: rotate(360deg); } }
+@keyframes pophub-back-pulse { from { box-shadow: 0 0 0 0 rgba(181,248,24,.08); } to { box-shadow: 0 0 0 5px rgba(181,248,24,.15); } }
+
+@media (max-width: 767px) {
+  /* Overlay the Back control on the poster area to save vertical space. */
+  #detailView .detail-page-layout { position: relative; }
+  #detailView .detail-back-row {
+    position: absolute;
+    z-index: 5;
+    top: 12px;
+    left: 12px;
+    min-height: 0;
+    margin: 0;
+  }
+  .platform-back-circle {
+    color: white;
+    background-color: #52525b!important;
+  }
+  /* Match the mobile Load More circle to the filled Back button circle. */
+  .load-more-circle {
+    color: white;
+    background-color: #52525b;
+    border-color: #52525b;
+  }
+  #detailView .detail-content-column { padding-top: 0; }
+  #moviePlayerView .player-back-row,
+  #tvPlayerView .player-back-row { margin-bottom: -2px; }
+}
+
+/* Sticky player information: keep title/context and mobile See More Details
+   visible directly beneath the global navbar while player content scrolls. */
+.player-sticky-info {
+  position: sticky;
+  top: var(--main-navbar-height, 65px);
+  z-index: 45;
+  isolation: isolate;
+  padding: 10px 0 12px;
+  margin-bottom: 0;
+  background: rgba(11, 11, 14, 0.5);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 0;
+}
+.player-sticky-info h1 { line-height: 1.15; }
+.player-sticky-info .player-mobile-back { margin-top: 8px; }
+
+/* Player Back placement: keep the video aligned with the title/content column.
+   The player row is shifted into the existing left gutter on desktop; the Back
+   control is positioned outside the video and does not reserve a grid column. */
+.player-main-row {
+  position: relative;
+  display: block;
+  min-width: 0;
+  /* Keep the player aligned with its title/details; position Back outside the frame. */
+  transform: none;
+  width: 100%;
+}
+.player-main-row > .player-back-row {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: -96px;
+  min-height: 44px;
+  margin: 0;
+}
+.player-main-row > #moviePlayerHost,
+.player-main-row > #tvPlayerHost {
+  width: 100%;
+  min-width: 0;
+}
+.player-mobile-back { display: none; }
+.player-mobile-back.is-loading { pointer-events: none; color: var(--brand, #b5f818); }
+.player-mobile-back { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.player-mobile-back:focus-visible { outline: 2px solid var(--brand, #b5f818); outline-offset: 4px; border-radius: 4px; }
+.player-mobile-back-dots { display: inline-flex; gap: 2px; margin-left: 2px; opacity: 0; }
+.player-mobile-back-dots i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .25; }
+.player-mobile-back.is-loading .player-mobile-back-dots { opacity: 1; }
+.player-mobile-back.is-loading .player-mobile-back-dots i { animation: player-back-dot 850ms infinite ease-in-out; }
+.player-mobile-back.is-loading .player-mobile-back-dots i:nth-child(2) { animation-delay: 140ms; }
+.player-mobile-back.is-loading .player-mobile-back-dots i:nth-child(3) { animation-delay: 280ms; }
+.player-mobile-back-arrow { font-size: inherit; line-height: 1; }
+@keyframes player-back-dot { 0%, 60%, 100% { opacity: .25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-1px); } }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .player-main-row { transform: none; width: 100%; }
+  .player-main-row > .player-back-row { left: -78px; }
+}
+@media (max-width: 767px) {
+  .player-main-row { display: block; transform: none; width: 100%; }
+  .player-main-row > .player-back-row { display: none; }
+  .player-mobile-back {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: .4rem;
+    padding: .15rem 0;
+    margin: -.75rem 0 -.25rem;
+    color: #a1a1aa;
+    font-size: .88rem;
+    font-weight: 700;
+    letter-spacing: .01em;
+    text-transform: none;
+  }
+  .player-mobile-back:active {
+    color: var(--brand, #b5f818);
+    transform: scale(.98);
+  }
+  .player-mobile-back:hover,
+  .player-mobile-back:focus-visible { color: var(--brand, #b5f818); }
+  #moviePlayerView .player-main-row,
+  #tvPlayerView .player-main-row { margin-bottom: 0; }
+}
+
+
+/* Final targeted alignment guard: player frame must share the title/details left edge. */
+@media (min-width: 768px) {
+  #moviePlayerView .player-main-row,
+  #tvPlayerView .player-main-row {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+  }
+  #moviePlayerView .player-main-row > #moviePlayerHost,
+  #tvPlayerView .player-main-row > #tvPlayerHost {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    left: auto !important;
+    transform: none !important;
+  }
+}
+
+
+/* Minimalist icon-only controls: remove labels beneath Back and Load More buttons.
+   Keep the inline "See more details" label on the mobile player page. */
+.platform-back-btn .platform-back-text,
+.load-more-btn .load-more-text {
+  display: none !important;
+}
+
+/* Keep the original icon/circle design while removing space reserved for labels. */
+.platform-back-btn {
+  gap: 0;
+  padding: 4px;
+}
+
+.section-back-btn {
+  min-width: 0;
+  width: 46px;
+  padding: 4px;
+  gap: 0;
+}
+
+.load-more-btn {
+  padding: 4px;
+}
+
+.load-more-circle {
+  margin-bottom: 0;
+}
+
+.player-mobile-back {
+  gap: 0.4rem;
+}
+
+
+/* MOBILE LANDSCAPE: keep the drawer vertically scrollable on short screens. */
+@media (max-width: 767px) and (orientation: landscape) {
+  #mobileDrawer {
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    gap: 1.5rem;
+  }
+
+  #mobileDrawer > div {
+    flex-shrink: 0;
+  }
+
+  #mobileDrawer > div:last-child {
+    margin-top: 1.5rem;
+  }
+}
+
+
+/* Detail page on landscape phones: poster left, information right, trailer underneath.
+   Applies to narrow landscape screens AND to wide-but-short ones (e.g. iPhone 14/15 Pro Max, which are wider
+   than 767px). The poster has an EXPLICIT width and height (2:3) and the first grid column has that exact
+   width: it does not depend on aspect-ratio / "auto" column sizing, which Safari on iPhone resolves
+   differently (it left a wide empty gap between the poster and the details and pushed them to the corner). */
+@media (max-width: 767px) and (orientation: landscape), (orientation: landscape) and (max-height: 500px) {
+  #detailView .detail-content-column > .grid {
+    --detail-poster-h: min(52vh, 190px);
+    --detail-poster-w: calc(var(--detail-poster-h) * 0.6667);
+    grid-template-columns: var(--detail-poster-w) minmax(0, 1fr) !important;
+    column-gap: 1rem;
+    row-gap: 0.75rem;
+    align-items: start;
+  }
+  #detailView .detail-content-column > .grid > div:first-child {
+    grid-column: 1 / 2 !important;
+    width: var(--detail-poster-w);
+    height: var(--detail-poster-h);
+    aspect-ratio: auto;
+    align-self: start;
+    justify-self: start;
+  }
+  #detailView .detail-content-column > .grid > div:nth-child(2) {
+    grid-column: 2 / 3 !important; /* the desktop layout makes it span 2 columns: reset for this 2-column grid */
+    min-width: 0;
+  }
+  #detailView #detailTitle {
+    font-size: clamp(1.25rem, 3.8vw, 1.8rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  #detailView #detailOverview {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  #detailView .detail-content-column > .space-y-3 {
+    width: 100%;
+  }
+  #detailView .detail-content-column > .space-y-3 > div {
+    max-width: 100%;
+  }
+}
+/* Narrow landscape only: the Back button floats over the left edge, so leave room for it. */
+@media (max-width: 767px) and (orientation: landscape) {
+  #detailView .detail-content-column > .grid { padding-left: 74px; }
+}
+
+/* Discreet five-tap reveal area at the end of Catalogs; intentionally has no visible UI. */
+.catalog-secret-spacer { min-height: 1px; pointer-events: none; }
+.catalog-secret-tap-zone {
+  display: block;
+  grid-column: 1 / -1; /* span the full catalog grid on desktop and mobile */
+  width: 100%;
+  min-height: 180px; /* generous, invisible click area for mouse users */
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  touch-action: manipulation;
+}
+.catalog-secret-tap-zone:focus-visible { outline: 1px dashed rgba(181, 248, 24, 0.25); outline-offset: -4px; }
+
+.vivamax-age-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+}
+.vivamax-age-gate.hidden { display: none !important; }
+.vivamax-age-gate__card {
+  width: min(100%, 390px);
+  padding: 1.5rem;
+  border: 1px solid rgba(63, 63, 70, 0.9);
+  border-radius: 1.25rem;
+  background: #18181b;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+.vivamax-age-gate__badge {
+  width: 3rem; height: 3rem; margin: 0 auto 0.85rem;
+  display: grid; place-items: center; border-radius: 999px;
+  background: rgba(181, 248, 24, 0.12); color: #b5f818; font-weight: 900;
+}
+.vivamax-age-gate__badge i { font-size: 1.2rem; }
+.vivamax-age-gate__card h2 { margin: 0 0 0.6rem; font-size: 1.2rem; font-weight: 900; }
+.vivamax-age-gate__card p { margin: 0; color: #a1a1aa; font-size: 0.875rem; line-height: 1.55; }
+.vivamax-age-gate__actions { display: flex; gap: 0.65rem; margin-top: 1.35rem; }
+.vivamax-age-gate__actions button { flex: 1; min-height: 2.75rem; border-radius: 0.7rem; font-size: 0.8rem; font-weight: 800; }
+.vivamax-age-gate__cancel { border: 1px solid #3f3f46; background: #27272a; color: #e4e4e7; }
+.vivamax-age-gate__confirm { border: 1px solid #b5f818; background: #b5f818; color: #09090b; }
+.watchlist-remove-badge { background: rgba(231, 179, 78, 0.15); color: rgba(231, 179, 78, 1); box-shadow: 0 0 0 1px rgba(231, 179, 78, 0.18); }
+.watchlist-remove-confirm { border: 1px solid #b5f818; background: #b5f818; color: #09090b; }
+.watchlist-remove-confirm:hover { filter: brightness(0.96); }
+.watchlist-remove-badge i { color: rgba(231, 179, 78, 1); }
+@media (max-width: 767px) { .catalog-secret-tap-zone { min-height: 148px; } }
+
+
+/* PopcornHUB brand: slightly larger on compact screens without changing navbar layout. */
+@media (max-width: 639px) {
+  .popcorn-brand-link > div > img {
+    transform: scale(1.18);
+    transform-origin: left center;
+  }
+}
+
+/* Clearer press feedback for the home logo; keeps the navbar height unchanged. */
+.popcorn-brand-link { -webkit-tap-highlight-color: transparent; }
+.popcorn-brand-link.logo-click-animate > div {
+  animation: popcornLogoTap 180ms ease-in-out;
+  transform-origin: center center;
+}
+@keyframes popcornLogoTap {
+  0% { transform: translateY(0) scale(1); }
+  40%, 65% { transform: translateY(2px) scale(.97); }
+  100% { transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .popcorn-brand-link.logo-click-animate > div { animation: none; }
+}
+
+
+/* MOBILE HEADER FIX v2: grid guarantees search uses only the space left after the logo. */
+@media (max-width: 767px) {
+  #mainNavbar > div {
+    display: grid !important;
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+    align-items: center;
+    column-gap: 7px !important;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #mainNavbar .popcorn-brand-link {
+    grid-column: 1;
+    width: max-content !important;
+    max-width: max-content !important;
+    min-width: 0 !important;
+    flex: none !important;
+    justify-self: start;
+  }
+  #mainNavbar .popcorn-brand-link > div {
+    width: max-content;
+    max-width: 100%;
+  }
+  #mainNavbar .popcorn-brand-link img {
+    display: block;
+    width: auto !important;
+    height: 32px;
+    max-width: min(98px, 25vw) !important;
+    object-fit: contain;
+  }
+  #globalSearchShell {
+    grid-column: 2;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: none !important;
+    justify-self: stretch;
+  }
+  #globalSearchShell .global-search-control {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #globalSearchShell #searchInput {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 390px) {
+  #mainNavbar .popcorn-brand-link img { max-width: min(80px, 23vw) !important; }
+  #mainNavbar > div { column-gap: 6px !important; }
+}
+
+/* FINAL MOBILE HEADER PATCH: use real logo dimensions (not transform scaling) so the logo never clips into the filter button. */
+@media (max-width: 767px) {
+  #mainNavbar > div {
+    display: grid !important;
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+    column-gap: 8px !important;
+    align-items: center !important;
+  }
+  #mainNavbar .popcorn-brand-link {
+    grid-column: 1 !important;
+    justify-self: start !important;
+    width: max-content !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+  #mainNavbar .popcorn-brand-link > div {
+    width: max-content !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+  #mainNavbar .popcorn-brand-link img {
+    transform: none !important;
+    width: min(98px, 25vw) !important;
+    height: auto !important;
+    max-width: min(98px, 25vw) !important;
+    max-height: 30px !important;
+    object-fit: contain !important;
+  }
+  #globalSearchShell {
+    grid-column: 2 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    justify-self: stretch !important;
+  }
+  #globalSearchShell .global-search-control,
+  #globalSearchShell #searchInput {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+@media (max-width: 390px) {
+  #mainNavbar .popcorn-brand-link img {
+    width: min(88px, 24vw) !important;
+    max-width: min(88px, 24vw) !important;
+  }
+}
+
+
+/* PORTRAIT MOBILE HEADER REFINEMENT: enlarge the real logo width, preserve its clipped shine layer, and let search use the remaining grid space. */
+@media (max-width: 767px) and (orientation: portrait) {
+  #mainNavbar > div {
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+    column-gap: 7px !important;
+  }
+  #mainNavbar .popcorn-brand-link {
+    min-width: 0 !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+  #mainNavbar .popcorn-brand-link > div {
+    display: inline-block !important;
+    position: relative !important;
+    width: 108px !important;
+    max-width: 29vw !important;
+    height: 30px !important;
+    overflow: hidden !important;
+    flex: 0 0 auto !important;
+  }
+  #mainNavbar .popcorn-brand-link > div > img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 30px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+    transform: none !important;
+  }
+  #mainNavbar .popcorn-brand-link > div > span {
+    inset-block: -50% !important;
+    height: 200% !important;
+    pointer-events: none !important;
+  }
+  #globalSearchShell {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    overflow: hidden !important;
+  }
+  #globalSearchShell .global-search-control,
+  #globalSearchShell #searchInput {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 390px) and (orientation: portrait) {
+  #mainNavbar .popcorn-brand-link > div { width: 100px !important; max-width: 28vw !important; }
+}
+
+
+/* V24 refinement: compact player layouts keep Back accessible over the video.
+   At widths where the main navigation switches to icon-only controls, move the
+   existing Back control into the player frame instead of the outside gutter. */
+@media (max-width: 1279px) {
+  #moviePlayerView .player-main-row > .player-back-row,
+  #tvPlayerView .player-main-row > .player-back-row {
+    display: flex !important;
+    position: absolute;
+    z-index: 8;
+    top: 12px;
+    left: 12px;
+    min-height: 0;
+    margin: 0;
+  }
+  #moviePlayerView .player-main-row > .player-back-row .platform-back-circle,
+  #tvPlayerView .player-main-row > .player-back-row .platform-back-circle {
+    color: #fff;
+    background: rgba(24, 24, 27, 0.82);
+    border-color: rgba(161, 161, 170, 0.55);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+@media (max-width: 767px) {
+  /* The overlaid Back control replaces the inline duplicate on compact screens. */
+  #moviePlayerView .player-sticky-info .player-mobile-back,
+  #tvPlayerView .player-sticky-info .player-mobile-back {
+    display: none !important;
+  }
+}
+
+
+/* V25: keep the mobile bottom navigation above sticky player information.
+   The drawer overlay and drawer remain above the navigation when the drawer is open. */
+@media (max-width: 767px) {
+  #mobileBottomNav { z-index: 60 !important; }
+  #mobileDrawerOverlay { z-index: 65 !important; }
+  #mobileDrawer { z-index: 70 !important; }
+}
+
+/* Touch-first devices (including mobile landscape): the logo shine is a hover-only
+   decoration and should not remain visible after an emulated/sticky hover. */
+@media (hover: none), (pointer: coarse) {
+  #mainNavbar .popcorn-brand-link > div > span,
+  #mobileDrawer a > div > span {
+    opacity: 0 !important;
+    transform: translateX(-100%) !important;
+    transition: none !important;
+  }
+}
+
+
+/* V26: compact Continue Watching shortcut for previously loaded TV episodes. */
+.tv-episodes-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tv-continue-card { display: inline-flex; align-items: center; gap: 12px; min-width: 220px; max-width: 100%; padding: 9px 13px; border: 1px solid rgba(63,63,70,.72); border-radius: 12px; background: rgba(24,24,27,.88); color: #fff; text-align: left; box-shadow: 0 5px 18px rgba(0,0,0,.18); transition: border-color .18s ease, background .18s ease, transform .18s ease; }
+.tv-continue-card:hover { border-color: rgba(181,248,24,.55); background: rgba(39,39,42,.96); transform: translateY(-1px); }
+.tv-continue-card:active { transform: translateY(1px) scale(.99); }
+.tv-continue-icon { display: inline-flex; width: 34px; height: 34px; flex: 0 0 34px; align-items: center; justify-content: center; border-radius: 9px; background: rgba(181,248,24,.18); color: var(--brand, #b5f818); font-size: 13px; }
+.tv-continue-copy { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.tv-continue-label { font-size: 11px; line-height: 1.1; font-weight: 900; letter-spacing: .025em; }
+.tv-continue-meta { color: #d4d4d8; font-size: 11px; line-height: 1.2; font-weight: 700; white-space: nowrap; }
+@media (max-width: 480px) { .tv-continue-card { min-width: 0; padding: 8px 10px; gap: 9px; } .tv-continue-icon { width: 30px; height: 30px; flex-basis: 30px; } }
+
+
+/* V27: keep Continue Watching beside the TV title inside the frozen player panel. */
+.tv-player-sticky-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.tv-player-sticky-copy { flex: 1 1 auto; min-width: 0; }
+/* V44: keep the movie title anchored when its Continue shortcut appears,
+   fades, or becomes hidden. The button must not vertically recenter the title. */
+#moviePlayerView .tv-player-sticky-info {
+  align-items: flex-start;
+}
+#moviePlayerView .tv-player-sticky-copy {
+  align-self: flex-start;
+  min-width: 0;
+}
+#moviePlayerView #movieContinueWatching {
+  align-self: flex-start;
+  margin-top: 0;
+}
+.tv-player-sticky-info .tv-continue-card-sticky {
+  flex: 0 0 auto;
+  min-width: 164px;
+  max-width: 230px;
+  padding: 8px 10px;
+  gap: 9px;
+}
+.tv-player-sticky-info .tv-continue-card-sticky .tv-continue-icon {
+  width: 30px; height: 30px; flex-basis: 30px;
+}
+@media (max-width: 480px) {
+  .tv-player-sticky-info { gap: 8px; padding-left: 10px; padding-right: 10px; }
+  .tv-player-sticky-info .tv-continue-card-sticky { min-width: 126px; max-width: 148px; padding: 7px 8px; gap: 7px; }
+  .tv-player-sticky-info .tv-continue-card-sticky .tv-continue-icon { width: 26px; height: 26px; flex-basis: 26px; }
+  .tv-player-sticky-info .tv-continue-card-sticky .tv-continue-label { font-size: 10px; }
+  .tv-player-sticky-info .tv-continue-card-sticky .tv-continue-meta { font-size: 9px; }
+}
+@media (max-width: 360px) {
+  .tv-player-sticky-info { gap: 6px; padding-left: 8px; padding-right: 8px; }
+  .tv-player-sticky-info .tv-continue-card-sticky { min-width: 112px; max-width: 120px; padding: 6px; gap: 5px; }
+  .tv-player-sticky-info .tv-continue-card-sticky .tv-continue-icon { width: 23px; height: 23px; flex-basis: 23px; }
+  .tv-player-sticky-info .tv-continue-card-sticky .tv-continue-meta { white-space: normal; }
+}
+
+
+/* V28: Continue cards use the secondary amber theme for both movies and TV. */
+.tv-continue-card,
+.tv-continue-card-sticky {
+  border-color: rgba(231,179,78,.48);
+  background: rgba(231,179,78,.10);
+  color: #fff;
+}
+.tv-continue-card:hover,
+.tv-continue-card-sticky:hover {
+  border-color: rgba(231,179,78,.78);
+  background: rgba(231,179,78,.17);
+}
+.tv-continue-icon {
+  background: rgba(231,179,78,.20);
+  color: #e7b34e;
+}
+.tv-continue-meta { color: #e7b34e; }
+
+/* V29: fade the Continue shortcut out while its saved TV episode is selected. */
+.tv-continue-card-sticky {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 1.1s ease, transform 1.1s ease, visibility 0s, border-color .18s ease, background .18s ease;
+}
+.tv-continue-card-sticky.continue-progress-hidden {
+  opacity: 0;
+  transform: translateY(-5px);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 1.1s ease, transform 1.1s ease, visibility 0s linear 1.1s;
+}
+
+
+
+
+/* V36: completed TV episodes/seasons are visually dimmed without badges or disabling replay. */
+.tv-completed-dim { opacity: .46 !important; filter: saturate(.58); }
+.tv-completed-dim:hover { opacity: .68 !important; }
+
+
+/* V45: the full-player iframe overlay must never cover the Back control. */
+@media (min-width: 768px) {
+  #moviePlayerView .player-main-row > .player-back-row,
+  #tvPlayerView .player-main-row > .player-back-row { z-index: 12 !important; }
+}
+
+/* V46: Movies use the same frozen title pane layout as TV Series.
+   Keep the shared flex row and responsive Continue card sizing so the
+   title remains naturally positioned beside the shortcut on small screens. */
+
+/* V47: on compact screens, float the existing Continue card above the
+   bottom navigation without changing its visual design or affecting title width.
+   Disable the sticky pane's backdrop filter here so fixed positioning is
+   viewport-relative rather than trapped inside the sticky stacking context. */
+@media (max-width: 767px) {
+  #moviePlayerView .player-sticky-info,
+  #tvPlayerView .player-sticky-info {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  #moviePlayerView #movieContinueWatching,
+  #tvPlayerView #tvContinueWatching {
+    position: fixed !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 59 !important;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 28px);
+    margin: 0 !important;
+  }
+
+  #moviePlayerView #movieContinueWatching:active,
+  #tvPlayerView #tvContinueWatching:active {
+    transform: translateX(-50%) translateY(1px) scale(.99);
+  }
+
+  /* Keep See more details as a simple text action, not a pill/button. */
+  #moviePlayerView .player-sticky-info .player-mobile-back,
+  #tvPlayerView .player-sticky-info .player-mobile-back {
+    display: inline-flex !important;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    width: auto;
+    min-height: 0;
+    padding: 0 !important;
+    margin: 8px 0 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #a1a1aa;
+    font-size: .82rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  #moviePlayerView .player-mobile-back-dots,
+  #tvPlayerView .player-mobile-back-dots { display: none !important; }
+}
+
+
+/* V48: restore the same frosted frozen-pane treatment on mobile and desktop.
+   The mobile floating Continue shortcut no longer participates in title sizing. */
+@media (max-width: 767px) {
+  #moviePlayerView .player-sticky-info,
+  #tvPlayerView .player-sticky-info {
+    background: rgba(11, 11, 14, 0.5) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    backdrop-filter: blur(16px) !important;
+  }
+
+  /* Keep the original card design, but use a fully opaque surface while
+     floating above the bottom navigation. */
+  #moviePlayerView #movieContinueWatching,
+  #tvPlayerView #tvContinueWatching {
+    background: #18181b !important;
+    border-color: rgba(231,179,78,.65) !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.42) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* V48: See more details is the single return control on player pages.
+   Remove the separate Back control to avoid duplicate navigation actions. */
+#moviePlayerView .player-main-row > .player-back-row,
+#tvPlayerView .player-main-row > .player-back-row {
+  display: none !important;
+}
+#moviePlayerView .player-mobile-back,
+#tvPlayerView .player-mobile-back {
+  display: inline-flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  width: auto;
+  min-height: 0;
+  padding: 0 !important;
+  margin: 8px 0 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #a1a1aa;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#moviePlayerView .player-mobile-back:hover,
+#moviePlayerView .player-mobile-back:focus-visible,
+#tvPlayerView .player-mobile-back:hover,
+#tvPlayerView .player-mobile-back:focus-visible {
+  color: var(--brand, #b5f818);
+}
+#moviePlayerView .player-mobile-back-dots,
+#tvPlayerView .player-mobile-back-dots { display: none !important; }
+
+/* V49: center the Continue card vertically within the desktop frozen pane.
+   On compact screens, keep the floating card above (not underneath) bottom nav. */
+@media (min-width: 768px) {
+  #moviePlayerView .tv-player-sticky-info,
+  #tvPlayerView .tv-player-sticky-info {
+    align-items: center !important;
+  }
+  #moviePlayerView .tv-player-sticky-copy,
+  #moviePlayerView #movieContinueWatching {
+    align-self: center !important;
+  }
+}
+@media (max-width: 767px) {
+  /* V50: place Continue beside the title on mobile, matching the user's
+     marked position. Keep it inside the frozen pane; do not float above nav. */
+  #moviePlayerView .tv-player-sticky-info,
+  #tvPlayerView .tv-player-sticky-info {
+    position: sticky;
+    position: -webkit-sticky;
+    align-items: center !important;
+  }
+
+  #moviePlayerView .tv-player-sticky-copy,
+  #tvPlayerView .tv-player-sticky-copy {
+    box-sizing: border-box;
+    width: 100%;
+    padding-right: 132px;
+  }
+
+  #moviePlayerView #movieContinueWatching,
+  #tvPlayerView #tvContinueWatching {
+    position: absolute !important;
+    left: auto !important;
+    right: 10px !important;
+    top: 50% !important;
+    bottom: auto !important;
+    z-index: 61 !important;
+    transform: translateY(-50%);
+    width: max-content;
+    min-width: 112px;
+    max-width: 124px;
+    margin: 0 !important;
+  }
+
+  #moviePlayerView #movieContinueWatching:active,
+  #tvPlayerView #tvContinueWatching:active {
+    transform: translateY(calc(-50% + 1px)) scale(.99);
+  }
+}
+
+
+/* Official AdBlock entry: understated until hover/focus. */
+.desktop-add-blocker-btn { opacity: .48; }
+#drawer-nav-add-blocker { opacity: 1; color: #a1a1aa; }
+#drawer-nav-add-blocker.is-active { color: #e7b34e; }
+.desktop-add-blocker-btn:hover, .desktop-add-blocker-btn:focus-visible, #drawer-nav-add-blocker:hover, #drawer-nav-add-blocker:focus-visible { opacity: 1; color: #fff; background-color: rgba(39,39,42,.72); }
+#drawer-nav-add-blocker.is-active:hover, #drawer-nav-add-blocker.is-active:focus-visible { color: #e7b34e; }
+/* Install App button: same look and hover animation as the Ad blocker button above.
+   (When installed it keeps its dimmed look via .opacity-40, so opacity is not touched here.) */
+#drawer-nav-install { color: #a1a1aa; }
+#drawer-nav-install.is-active { color: #e7b34e; }
+#drawer-nav-install:not(:disabled):hover, #drawer-nav-install:not(:disabled):focus-visible { color: #fff; background-color: rgba(39,39,42,.72); }
+#drawer-nav-install.is-active:not(:disabled):hover, #drawer-nav-install.is-active:not(:disabled):focus-visible { color: #e7b34e; }
+#drawer-nav-install:disabled { cursor: default; }
+.desktop-add-blocker-btn:focus-visible, #drawer-nav-add-blocker:focus-visible { outline: 2px solid #b5f818; outline-offset: 2px; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  /* Keep the same simple plus-and-label button, centered in compact desktop top bars. */
+  .desktop-add-blocker-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: auto; min-width: max-content; height: 38px; padding: 0 12px; border-radius: 8px; }
+  .desktop-add-blocker-btn > span { display: inline; }
+  .desktop-add-blocker-btn > i { position: static; font-size: 14px !important; width: auto; height: auto; display: inline-block; }
+}
+@media (max-width: 1023px) { .desktop-add-blocker-btn { display: none !important; } }
+
+/* V56 Smart Install Selector: isolated modal styles; existing app layout is unchanged. */
+body.smart-install-open { overflow: hidden; }
+.smart-install-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(0.75rem, env(safe-area-inset-top)) 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+.smart-install-modal.hidden { display: none !important; }
+.smart-install-card {
+  position: relative;
+  width: min(100%, 440px);
+  max-height: min(90vh, 760px);
+  max-height: min(90dvh, 760px);
+  overflow-y: auto;
+  padding: 1.5rem;
+  border: 1px solid rgba(63, 63, 70, 0.9);
+  border-radius: 1.25rem;
+  background: #18181b;
+  color: #f4f4f5;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+  text-align: left;
+}
+.smart-install-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.9rem;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 999px;
+  color: #a1a1aa;
+  background: #27272a;
+}
+.smart-install-close:hover { color: #fff; background: #3f3f46; }
+.smart-install-icon {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin-bottom: 0.9rem;
+  place-items: center;
+  border-radius: 0.9rem;
+  color: #b5f818;
+  background: rgba(181, 248, 24, 0.12);
+  font-size: 1.15rem;
+}
+.smart-install-card h2 { margin: 0 2rem 0.45rem 0; font-size: 1.25rem; font-weight: 900; letter-spacing: -0.02em; }
+.smart-install-card > p { margin: 0; color: #a1a1aa; font-size: 0.84rem; line-height: 1.55; }
+.smart-install-options { display: grid; gap: 0.65rem; margin-top: 1.25rem; }
+.smart-install-option {
+  display: flex;
+  width: 100%;
+  min-height: 4.25rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid #3f3f46;
+  border-radius: 0.9rem;
+  background: #202024;
+  color: #f4f4f5;
+  text-align: left;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.smart-install-option:hover, .smart-install-option:focus-visible { border-color: rgba(181, 248, 24, 0.65); background: #27272a; outline: none; }
+.smart-install-option-icon {
+  display: grid;
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #303036;
+  color: #e4e4e7;
+  font-size: 1.25rem;
+}
+.smart-install-option-icon.firefox { color: #ff9b38; }
+.smart-install-option-icon.brave { color: #ff6847; }
+.smart-install-option-icon.chrome { color: #8ab4f8; }
+.smart-install-option-icon.edge { color: #62a4f7; }
+.smart-install-option-copy { display: grid; min-width: 0; flex: 1; gap: 0.15rem; }
+.smart-install-option-copy strong { font-size: 0.88rem; font-weight: 800; }
+.smart-install-option-copy small { color: #a1a1aa; font-size: 0.7rem; line-height: 1.35; }
+.smart-install-option-tag { padding: 0.2rem 0.4rem; border-radius: 999px; color: #b5f818; background: rgba(181, 248, 24, 0.1); font-size: 0.58rem; font-weight: 800; white-space: nowrap; }
+.smart-install-chevron { color: #71717a; font-size: 0.7rem; }
+.smart-install-details { margin-top: 1.15rem; }
+.smart-install-details.hidden, .smart-install-desktop-help.hidden { display: none !important; }
+.smart-install-detail-heading { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.9rem; }
+.smart-install-detail-heading h3 { margin: 0; font-size: 1rem; font-weight: 850; }
+.smart-install-detail-heading p { margin: 0.15rem 0 0; color: #a1a1aa; font-size: 0.72rem; }
+.smart-install-detail-message { margin: 0 0 0.9rem; padding: 0.75rem 0.85rem; border: 1px solid rgba(181, 248, 24, 0.18); border-radius: 0.8rem; background: rgba(181, 248, 24, 0.06); color: #e4e4e7; font-size: 0.84rem; line-height: 1.55; }
+.smart-install-steps { display: grid; gap: 0.6rem; margin: 0; padding-left: 1.65rem; color: #e4e4e7; font-size: 0.84rem; line-height: 1.55; counter-reset: install-step; }
+.smart-install-steps li { padding: 0.58rem 0.65rem; border: 1px solid #35353b; border-radius: 0.7rem; background: #202024; }
+.smart-install-steps li::marker { color: #b5f818; font-weight: 900; }
+.smart-install-detail-actions { margin-top: 1.1rem; }
+.smart-install-primary, .smart-install-secondary, .smart-install-addon { min-height: 3rem; font-size: 0.82rem; }
+.smart-install-detail-actions { display: grid; gap: 0.55rem; margin-top: 1rem; }
+.smart-install-primary, .smart-install-secondary, .smart-install-addon {
+  display: flex;
+  min-height: 2.7rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.7rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+.smart-install-primary { border: 1px solid #b5f818; background: #b5f818; color: #09090b; }
+.smart-install-secondary { border: 1px solid #52525b; background: #27272a; color: #f4f4f5; }
+.smart-install-addon { border: 1px solid rgba(181, 248, 24, 0.35); background: rgba(181, 248, 24, 0.08); color: #d9f99d; }
+.smart-install-primary:hover { filter: brightness(0.96); }
+.smart-install-secondary:hover, .smart-install-addon:hover { background: #3f3f46; }
+.smart-install-back, .smart-install-cancel { display: block; width: 100%; margin-top: 0.85rem; padding: 0.55rem; color: #a1a1aa; font-size: 0.75rem; font-weight: 700; }
+.smart-install-back:hover, .smart-install-cancel:hover { color: #fff; }
+.smart-install-desktop-help { margin-top: 1rem; padding: 0.9rem; border: 1px solid #3f3f46; border-radius: 0.8rem; background: #202024; color: #d4d4d8; font-size: 0.8rem; line-height: 1.55; }
+.smart-install-desktop-help p { margin: 0; }
+.smart-install-desktop-help strong { color: #b5f818; }
+@media (max-width: 600px) {
+  .smart-install-modal { align-items: center; }
+  .smart-install-card { width: 100%; max-width: 460px; max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1.5rem); margin: 0 auto; padding: 1.15rem; border-radius: 1rem; }
+  .smart-install-card h2 { font-size: 1.15rem; }
+  .smart-install-card > p { font-size: 0.82rem; }
+  .smart-install-option { min-height: 4.15rem; gap: 0.55rem; padding: 0.7rem; }
+  .smart-install-option-tag { font-size: 0.54rem; }
+  .smart-install-detail-heading { gap: 0.6rem; }
+  .smart-install-detail-message { font-size: 0.83rem; }
+  .smart-install-steps { gap: 0.5rem; font-size: 0.82rem; }
+}
+@media (max-height: 620px) and (max-width: 600px) {
+  .smart-install-modal { align-items: center; }
+  .smart-install-card { max-height: calc(100dvh - 1rem); }
+  .smart-install-icon { width: 2.35rem; height: 2.35rem; margin-bottom: 0.55rem; }
+  .smart-install-options { margin-top: 0.8rem; gap: 0.45rem; }
+}
+
+
+
+/* V56 mobile install selector: center the introductory header for a cleaner layout. */
+@media (max-width: 600px) {
+  .smart-install-card > .smart-install-icon {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .smart-install-card > h2 {
+    margin-left: 2.25rem;
+    margin-right: 2.25rem;
+    text-align: center;
+  }
+  .smart-install-card > p {
+    text-align: center;
+    max-width: 30rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* V58: mobile-only full-bleed cinematic player frame.
+   Desktop keeps the original chamfered/bordered player styling from the markup.
+   On mobile, extend the video row edge-to-edge while preserving the navbar
+   clearance and the existing page spacing below the player. */
+@media (max-width: 767px) {
+  #moviePlayerView .player-main-row,
+  #tvPlayerView .player-main-row {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-top: -24px !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+  }
+
+  #moviePlayerView #moviePlayerHost,
+  #tvPlayerView #tvPlayerHost {
+    width: 100% !important;
+    max-width: 100% !important;
+    border: 0 !important;
+    border-width: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Soft fade into the page background, matching the Home hero treatment. */
+  #moviePlayerView #moviePlayerHost::after,
+  #tvPlayerView #tvPlayerHost::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(32px, 7vh, 76px);
+    background: linear-gradient(
+      to bottom,
+      rgba(11, 11, 14, 0) 0%,
+      rgba(11, 11, 14, 0.22) 48%,
+      #0b0b0e 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Keep the player page's scroll target clear of the sticky navbar. */
+  #moviePlayerView,
+  #tvPlayerView {
+    scroll-margin-top: var(--main-navbar-height, 65px);
+  }
+}
+
+
+/* V59: remove the remaining mobile outline from the live full-player overlay.
+   The live iframe is displayed inside #miniPlayer, not directly inside the
+   placeholder host, so reset the overlay shell as well as the placeholder. */
+@media (max-width: 767px) {
+  .mini-player.is-full-player {
+    border: 0 !important;
+    border-width: 0 !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    background: #000 !important;
+  }
+
+  .mini-player.is-full-player .mini-player__video,
+  .mini-player.is-full-player #miniPlayerHost,
+  .mini-player.is-full-player iframe {
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Apply the fade to the visible overlay shell, above the iframe. */
+  .mini-player.is-full-player::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(32px, 7vh, 76px);
+    background: linear-gradient(
+      to bottom,
+      rgba(11, 11, 14, 0) 0%,
+      rgba(11, 11, 14, 0.22) 48%,
+      #0b0b0e 100%
+    );
+    pointer-events: none;
+  }
+}
+
+/* V61: refine mobile sticky title spacing without changing desktop layout.
+   Reduce the pane's inner top padding and soften the negative player overlap. */
+@media (max-width: 767px) {
+  #moviePlayerView .player-sticky-info,
+  #tvPlayerView .player-sticky-info {
+    padding-top: 4px;
+  }
+
+  #moviePlayerView .player-main-row + .player-sticky-info,
+  #tvPlayerView .player-main-row + .player-sticky-info {
+    margin-top: 6px !important; /* was -8px: the bar overlapped the bottom edge of the player */
+  }
+}
+
+/* Floating mini-player only: stay above navigation, drawers, dialogs and cards. */
+.mini-player.is-mini-player {
+  z-index: 2147483647 !important;
+}
+
+
+/* V62: mobile landscape player sizing and idle bottom-navigation behavior.
+   Keep the 16:9 frame fully visible within the short landscape viewport. */
+@media (max-width: 767px) and (orientation: landscape) {
+  #moviePlayerView .player-main-row,
+  #tvPlayerView .player-main-row {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin-top: -24px !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  #moviePlayerView #moviePlayerHost,
+  #tvPlayerView #tvPlayerHost {
+    width: auto !important;
+    max-width: 100vw !important;
+    height: min(calc(100dvh - var(--main-navbar-height, 56px) - 88px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)), 56.25vw) !important;
+    aspect-ratio: 16 / 9 !important;
+    flex: 0 1 auto !important;
+  }
+
+  #mobileBottomNav {
+    transition: transform 320ms cubic-bezier(.22,.68,0,1), opacity 260ms ease;
+    will-change: transform, opacity;
+  }
+
+  #mobileBottomNav.is-idle-hidden {
+    transform: translate3d(0, calc(100% + 18px), 0);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mobileBottomNav { transition-duration: 0.01ms !important; }
+}
+
+/* V64: Keep Next as a simple text action matching See more details. */
+#tvPlayerView .tv-player-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.35rem;
+  margin-top: 8px;
+}
+#tvPlayerView .tv-player-actions .player-mobile-back {
+  margin: 0 !important;
+}
+#tvPlayerView .tv-next-episode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #e7b34e;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: color .18s ease, opacity .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#tvPlayerView .tv-next-episode-btn:not(:disabled):hover,
+#tvPlayerView .tv-next-episode-btn:not(:disabled):focus-visible {
+  color: #f0c36d;
+}
+#tvPlayerView .tv-next-episode-btn:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+#tvPlayerView .tv-next-episode-btn:focus-visible {
+  outline: 2px solid var(--brand, #b5f818);
+  outline-offset: 3px;
+}
+
+/* V65: Keep player actions' colors stable and use a subtle pressed/sunken feel. */
+#tvPlayerView .tv-next-episode-btn {
+  color: #e7b34e !important;
+  transition: color .18s ease, transform .12s ease, opacity .18s ease;
+}
+#tvPlayerView .tv-next-episode-btn:not(:disabled):hover,
+#tvPlayerView .tv-next-episode-btn:not(:disabled):focus-visible {
+  color: #e7b34e !important;
+}
+#tvPlayerView .tv-next-episode-btn:not(:disabled):active {
+  color: #e7b34e !important;
+  transform: translateY(2px) scale(.98);
+}
+
+#moviePlayerView .player-mobile-back,
+#tvPlayerView .player-mobile-back {
+  color: #a1a1aa !important;
+  transition: color .18s ease, transform .12s ease;
+}
+#moviePlayerView .player-mobile-back:hover,
+#moviePlayerView .player-mobile-back:focus-visible,
+#moviePlayerView .player-mobile-back:active,
+#moviePlayerView .player-mobile-back.is-loading,
+#tvPlayerView .player-mobile-back:hover,
+#tvPlayerView .player-mobile-back:focus-visible,
+#tvPlayerView .player-mobile-back:active,
+#tvPlayerView .player-mobile-back.is-loading {
+  color: var(--brand, #b5f818) !important;
+}
+#moviePlayerView .player-mobile-back:active,
+#tvPlayerView .player-mobile-back:active {
+  transform: translateY(2px) scale(.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tvPlayerView .tv-next-episode-btn,
+  #moviePlayerView .player-mobile-back,
+  #tvPlayerView .player-mobile-back {
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* ==========================================================================
+   v57 additions: recent searches, watchlist backup, keyboard focus, reduced motion
+   ========================================================================== */
+.recent-search-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 70;
+  background: #18181b; border: 1px solid #27272a; border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.55); padding: 6px; max-height: 320px; overflow-y: auto;
+}
+.recent-search-menu.hidden { display: none; }
+.recent-search-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 10px 4px; font-size: 10px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: #71717a;
+}
+.recent-search-clear { color: #a1a1aa; font-size: 11px; text-transform: none; letter-spacing: 0; }
+.recent-search-clear:hover, .recent-search-clear:focus-visible { color: #b5f818; }
+.recent-search-option {
+  display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 10px;
+  font-size: 13px; color: #e4e4e7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.recent-search-option:hover, .recent-search-option:focus-visible { background: #27272a; color: #b5f818; }
+
+.watchlist-backup-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+  background: #18181b; border: 1px solid #3f3f46; color: #e4e4e7; font-size: 12px; font-weight: 700;
+  transition: border-color .2s, color .2s;
+}
+.watchlist-backup-btn:hover, .watchlist-backup-btn:focus-visible { border-color: rgba(181,248,24,.7); color: #b5f818; }
+
+/* Visible keyboard focus everywhere. :where() keeps specificity at 0 so every
+   existing, more specific focus style in this file still wins. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #b5f818; outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Keyboard focus (arrow keys + Tab) — active once app.js adds html.kbd-nav-ready.
+   No outlines: a focused item shows its own hover design (generated into
+   focus-mirror.css); items without any hover design get the primary-colour ring.
+   ========================================================================== */
+:root { --kbd-ring: 0 0 0 2px #b5f818, 0 0 16px 2px rgba(181, 248, 24, 0.35); }
+html.kbd-nav-ready :focus-visible { outline: none !important; }
+html.kbd-nav-ready [data-kbd-focus],
+html.kbd-nav-ready [tabindex="-1"] {
+  outline: none !important;
+  scroll-margin: 96px 24px 112px; /* keep the selected item clear of the sticky navbar / bottom nav */
+}
+/* Top navigation tabs: the icon (only the icon) grows a little when a tab is hovered or selected
+   with the keyboard. Keyboard focus copies :hover automatically (focus-mirror.css). */
+.nav-btn i { display: inline-block; transform-origin: center; transition: transform .2s ease; }
+.nav-btn:hover i { transform: scale(1.3); }
+
+/* Mouse hover and keyboard selection on the player's "See more details", "Prev." and "Next":
+   a gray, lightly chamfered (corner-cut) backdrop behind the text, same colours as before. */
+#moviePlayerView .player-mobile-back,
+#tvPlayerView .player-mobile-back,
+#tvPlayerView .tv-next-episode-btn { position: relative; isolation: isolate; }
+#moviePlayerView .player-mobile-back:hover::before,
+#tvPlayerView .player-mobile-back:hover::before,
+#tvPlayerView .tv-next-episode-btn:not(:disabled):hover::before,
+html.kbd-nav-ready #moviePlayerView .player-mobile-back[data-kbd-focus]::before,
+html.kbd-nav-ready #tvPlayerView .player-mobile-back[data-kbd-focus]::before,
+html.kbd-nav-ready #tvPlayerView .tv-next-episode-btn:not(:disabled)[data-kbd-focus]::before {
+  content: ""; position: absolute; top: -4px; right: -9px; bottom: -4px; left: -9px; z-index: -1; pointer-events: none;
+  background: #3a3a42;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+}
+
+/* "Prev. | Next": secondary-colour buttons with a gray divider. */
+.tv-episode-nav { display: inline-flex; align-items: center; gap: .6rem; }
+.tv-episode-nav-divider { color: #52525b; font-size: .82rem; line-height: 1; user-select: none; }
+
+/* Hero / detail "WATCH NOW" and "WATCHLIST" buttons grow on hover or keyboard selection instead of
+   changing colour: keep the glass button's background the same on hover. */
+.glass-btn.no-hover-color:hover { background: rgba(255, 255, 255, 0.1); }
+.glass-btn.no-hover-color[data-kbd-focus] { background: rgba(255, 255, 255, 0.1); }
+
+/* ==========================================================================
+   v1.4: footer links, keyboard help window, title label, TV mode, motion levels
+   ========================================================================== */
+.footer-link { background: none; border: 0; padding: 2px 4px; color: #71717a; font-size: 11px; font-weight: 600; cursor: pointer; transition: color .18s ease; }
+.footer-link:hover { color: #b5f818; }
+
+.kbd-help-modal { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.kbd-help-modal.hidden { display: none; }
+.kbd-help-backdrop { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0, 0, 0, 0.7); }
+.kbd-help-card { position: relative; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; background: #121214; border: 1px solid #27272a; border-radius: 16px; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+.kbd-help-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.kbd-help-head h2 { font-size: 1.05rem; font-weight: 800; color: #fff; border-left: 4px solid #b5f818; padding-left: 10px; }
+.kbd-help-close, .kbd-help-toggle { background: #1c1c20; border: 1px solid #3f3f46; color: #e4e4e7; font-size: .78rem; font-weight: 700; padding: 7px 14px; border-radius: 10px; cursor: pointer; transition: color .18s ease, border-color .18s ease; }
+.kbd-help-close:hover, .kbd-help-toggle:hover { color: #b5f818; border-color: rgba(181, 248, 24, .6); }
+.kbd-help-toggle { margin-top: 16px; }
+.kbd-help-list > div { display: flex; gap: 14px; padding: 8px 0; border-top: 1px solid #1f1f23; }
+.kbd-help-list > div:first-child { border-top: 0; }
+.kbd-help-list dt { flex: 0 0 120px; display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-start; }
+.kbd-help-list dd { color: #a1a1aa; font-size: .82rem; line-height: 1.45; }
+.kbd-help-list kbd { display: inline-block; min-width: 26px; padding: 2px 7px; text-align: center; font-size: .72rem; font-weight: 700; color: #e4e4e7; background: #27272a; border: 1px solid #3f3f46; border-bottom-width: 2px; border-radius: 6px; }
+
+.kbd-title-tip { position: fixed; z-index: 150; max-width: min(320px, calc(100vw - 16px)); padding: 6px 10px; background: rgba(18, 18, 20, 0.96); border: 1px solid #3f3f46; border-radius: 8px; color: #fff; font-size: .78rem; font-weight: 700; line-height: 1.3; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity .15s ease; }
+.kbd-title-tip.is-visible { visibility: visible; opacity: 1; }
+
+/* TV mode: bigger text and spacing (everything sized in rem grows), thicker highlight. */
+html[data-tv="on"] { font-size: 125%; --kbd-ring: 0 0 0 3px #b5f818, 0 0 22px 4px rgba(181, 248, 24, 0.4); }
+html[data-tv="on"] [class*="text-[9px]"],
+html[data-tv="on"] [class*="text-[10px]"],
+html[data-tv="on"] [class*="text-[11px]"] { font-size: .8rem !important; }
+html[data-tv="on"] .kbd-title-tip { font-size: 1rem; }
+html[data-tv="on"] .footer-link { font-size: .85rem; }
+
+/* Motion levels (set by app.js on <html data-motion>): off = no animation, lite = no smooth scrolling. */
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after {
+  animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important; scroll-behavior: auto !important;
+}
+html[data-motion="lite"] * { scroll-behavior: auto !important; }
+
+/* Install help window: show the step numbers (the browser reset removes list numbering). */
+#installHelpSteps { list-style: decimal; }
+
+/* ==========================================================================
+   v1.6: Continue bar position, Watchlist mass selection
+   ========================================================================== */
+/* The Continue bar lives in a PARENT strip that hangs from the sticky bar (it sticks with it): a linear
+   "shadow" gradient, dark at the top and invisible at the bottom, with the Continue bar centered on it.
+   The strip appears, fades and hides together with the Continue bar (app.js mirrors its classes).
+   The Continue bar's own look is unchanged. */
+.continue-bar-parent {
+  position: absolute; left: 0; right: 0; top: 100%;
+  display: flex; justify-content: center; align-items: flex-start;
+  padding: 10px 12px 28px;
+  background: linear-gradient(to bottom, rgba(11, 11, 14, 0.94) 0%, rgba(11, 11, 14, 0.6) 55%, rgba(11, 11, 14, 0) 100%);
+  pointer-events: none;            /* the faded area never blocks what is underneath */
+  z-index: 1;
+}
+.continue-bar-parent.hidden { display: none; }
+.continue-bar-parent.continue-progress-hidden {
+  opacity: 0; visibility: hidden;
+  transition: opacity 1.1s ease, visibility 0s linear 1.1s;
+}
+#moviePlayerView .continue-bar-parent #movieContinueWatching:not(.hidden),
+#tvPlayerView .continue-bar-parent #tvContinueWatching:not(.hidden) {
+  display: flex !important;
+  position: static !important;
+  left: auto !important; right: auto !important; top: auto !important; bottom: auto !important;
+  z-index: auto !important;
+  transform: none !important;
+  width: fit-content;
+  margin: 0 !important;
+  pointer-events: auto;
+}
+#moviePlayerView .continue-bar-parent #movieContinueWatching:not(.hidden):active,
+#tvPlayerView .continue-bar-parent #tvContinueWatching:not(.hidden):active { transform: translateY(1px) scale(.99) !important; }
+
+/* Watchlist: selection bar (count + delete) on the right side of the Export / Import row */
+.watchlist-selection-bar { margin-left: .5rem; display: inline-flex; align-items: center; gap: .7rem; }
+.watchlist-selection-bar.hidden { display: none; }
+.watchlist-selection-count { color: #e7b34e; font-size: .8rem; font-weight: 800; white-space: nowrap; }
+.watchlist-selection-link { background: none; border: 0; padding: 4px 6px; color: #a1a1aa; font-size: .75rem; font-weight: 700; cursor: pointer; transition: color .18s ease; }
+.watchlist-selection-link:hover { color: #fff; }
+.watchlist-selection-delete { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; color: #e7b34e; background: rgba(231, 179, 78, .10); border: 1px solid rgba(231, 179, 78, .45); cursor: pointer; transition: background .18s ease, border-color .18s ease; }
+.watchlist-selection-delete:not(:disabled):hover { background: rgba(231, 179, 78, .20); border-color: rgba(231, 179, 78, .85); }
+.watchlist-selection-delete:disabled { opacity: .4; cursor: default; }
+.watchlist-selection-delete.hidden { display: none; }
+/* Phones use the sticky bar under the heading instead of the desktop bar */
+@media (max-width: 767px) { .watchlist-selection-bar { display: none !important; } }
+
+/* Phones: secondary-colour sticky bar inside the "My Watchlist" sticky heading (it scrolls with it):
+   [X] N Selected ........ [trash]. With nothing selected: "Select items to Remove" and no trash icon. */
+#watchlistView .catalog-sticky-heading { flex-wrap: wrap; }
+.watchlist-selection-sticky {
+  flex: 0 0 auto; width: calc(100% + 2rem); margin: .55rem -1rem -.8rem;
+  display: flex; align-items: center; gap: .6rem;
+  padding: .5rem 1rem;
+  background: rgba(231, 179, 78, 0.16);
+  border-top: 1px solid rgba(231, 179, 78, 0.5);
+}
+.watchlist-selection-sticky.hidden { display: none; }
+.watchlist-selection-sticky-count { flex: 1 1 auto; min-width: 0; color: #e7b34e; font-size: .85rem; font-weight: 800; }
+.watchlist-selection-x { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; border-radius: 10px; color: #e7b34e; background: transparent; border: 1px solid rgba(231, 179, 78, .45); cursor: pointer; transition: background .18s ease, border-color .18s ease; }
+.watchlist-selection-x:hover { background: rgba(231, 179, 78, .2); border-color: rgba(231, 179, 78, .85); }
+@media (min-width: 768px) { .watchlist-selection-sticky { display: none !important; } }
+/* Cards: no text selection / image menu while pressing and holding; selected cards get a secondary-colour frame. */
+#watchlistGrid .group { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+#watchlistGrid .group img { -webkit-user-drag: none; }
+#watchlistGrid .group.is-selected { border-color: rgba(231, 179, 78, .85); box-shadow: 0 0 0 1px rgba(231, 179, 78, .55); }
+
+/* TV mode: the Keyboard shortcuts link (and the divider next to it) is hidden; it returns when TV mode is off. */
+html[data-tv="on"] #kbdHelpOpen,
+html[data-tv="on"] #kbdHelpOpen + span { display: none; }
+
+/* v1.8: soft linear "shadow" hanging below the sticky title bars (Movies, TV Series, Catalogs, Watchlist,
+   platform catalogs, search): dark at the top, invisible at the bottom. It never blocks clicks. */
+.catalog-sticky-heading::after {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 100%;
+  height: 22px;
+  background: linear-gradient(to bottom, rgba(11, 11, 14, 0.72) 0%, rgba(11, 11, 14, 0) 100%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   v1.9: soft shadows (home top bar, season / episode lists), TV mode PLAY NOW colours
+   ========================================================================== */
+/* Home page: linear shadow under the sticky top bar (dark at the top, invisible at the bottom). It sits
+   behind the bar's own menus (z-index -1 inside the bar) and never blocks clicks. */
+html.nav-shadow #mainNavbar::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 22px; z-index: -1;
+  background: linear-gradient(to bottom, rgba(11, 11, 14, 0.72) 0%, rgba(11, 11, 14, 0) 100%);
+  pointer-events: none;
+}
+
+/* Season list (left / right) and Episode list (top / bottom): shadows only on a side that can still scroll. */
+.scroll-fade { position: relative; }
+.scroll-fade::before, .scroll-fade::after {
+  content: ""; position: absolute; pointer-events: none; z-index: 2;
+  opacity: 0; transition: opacity .2s ease;
+}
+.scroll-fade-x::before { top: 0; bottom: 0; left: 0; width: 30px; background: linear-gradient(to right, rgba(11, 11, 14, 0.92), rgba(11, 11, 14, 0)); }
+.scroll-fade-x::after  { top: 0; bottom: 0; right: 0; width: 30px; background: linear-gradient(to left,  rgba(11, 11, 14, 0.92), rgba(11, 11, 14, 0)); }
+.scroll-fade-y::before { left: 0; right: var(--fade-gutter, 0px); top: 0;    height: 30px; background: linear-gradient(to bottom, rgba(11, 11, 14, 0.92), rgba(11, 11, 14, 0)); }
+.scroll-fade-y::after  { left: 0; right: var(--fade-gutter, 0px); bottom: 0; height: 30px; background: linear-gradient(to top,    rgba(11, 11, 14, 0.92), rgba(11, 11, 14, 0)); }
+.scroll-fade[data-fade-start]::before, .scroll-fade[data-fade-end]::after { opacity: 1; }
+/* Items brought into view by the keyboard stop clear of the left / right shadows. */
+#seasonTabs { scroll-padding-inline: 16px; }
+
+/* PLAY NOW / WATCHLIST pair (home hero + detail page), desktop and TV mode (screens 768px and wider).
+   One button of the pair is "hot" (primary colour + slightly scaled): the one under the mouse or selected
+   with the keyboard / remote, otherwise PLAY NOW, as if it were already hovered. The other button is gray
+   (WATCHLIST keeps its secondary look when the title is saved). Both shrink a little while pressed.
+   app.js puts data-hot on the hot button. Phones (narrower than 768px) keep the old look. */
+@media (min-width: 768px) {
+  #heroPlayBtn, #detailPlayNowBtn { border: 1px solid transparent; }
+  /* PLAY NOW when the other button is hot: gray like WATCHLIST */
+  #heroPlayBtn:not([data-hot]) {
+    background-color: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px);
+    border-color: rgba(255, 255, 255, 0.15); color: #fff; box-shadow: none;
+  }
+  #detailPlayNowBtn:not([data-hot]) { background-color: #27272a; border-color: #3f3f46; color: #fff; }
+  /* the hot button */
+  #heroPlayBtn[data-hot], #heroWatchlistBtn[data-hot], #detailPlayNowBtn[data-hot], #detailWatchlistBtn[data-hot] {
+    background-color: #b5f818; color: #000; border-color: transparent; transform: scale(1.05);
+  }
+  #heroPlayBtn[data-hot], #heroWatchlistBtn[data-hot] { box-shadow: 0 10px 15px -3px rgba(181, 248, 24, 0.2), 0 4px 6px -4px rgba(181, 248, 24, 0.2); }
+  /* PLAY NOW is already "hot" by default, so a keyboard / remote selection on it gets the ring instead */
+  #heroPlayBtn[data-kbd-focus], #detailPlayNowBtn[data-kbd-focus] { box-shadow: var(--kbd-ring); }
+  /* the Watchlist icon (the check of a saved title) follows the text colour while the button is hot */
+  #heroWatchlistBtn i, #detailWatchlistBtn i { transition: color 0.15s ease; }
+  #heroWatchlistBtn[data-hot] i, #detailWatchlistBtn[data-hot] i { color: #000; }
+  /* press animation on both */
+  #heroPlayBtn:active, #heroWatchlistBtn:active, #detailPlayNowBtn:active, #detailWatchlistBtn:active { transform: scale(0.95); }
+}

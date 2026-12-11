@@ -1,0 +1,11 @@
+{
+  "name": "popcornhub",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i tailwind.input.css -o tailwind.css --minify && node scripts/build-focus-mirror.js"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17",
+    "postcss": "8.4.49"
+  }
+}
